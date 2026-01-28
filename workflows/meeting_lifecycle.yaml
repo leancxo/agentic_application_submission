@@ -1,0 +1,21 @@
+name: MeetingLifecycle
+summary: End-to-end coordination for meeting prep, notes, and follow-ups.
+steps:
+  - trigger: calendar_event_created
+    owner: CalendarSentinel
+    action: notify ExecutiveOrchestrator of meeting details.
+  - trigger: meeting_start
+    owner: ExecutiveOrchestrator
+    action: assign NotesWriter and request live transcript feed.
+  - trigger: meeting_end
+    owner: NotesWriter
+    action: draft minutes and action items.
+  - trigger: notes_ready
+    owner: ComplianceAuditor
+    action: review notes for policy and retention requirements.
+  - trigger: compliance_clear
+    owner: ExecutiveOrchestrator
+    action: approve notes and send to FollowUpWriter.
+  - trigger: followups_ready
+    owner: ExecutiveOrchestrator
+    action: approve outbound messages and task creation.

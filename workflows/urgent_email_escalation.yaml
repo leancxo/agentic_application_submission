@@ -1,0 +1,15 @@
+name: UrgentEmailEscalation
+summary: Rapid escalation for high-priority inbound emails.
+steps:
+  - trigger: urgent_email_detected
+    owner: EmailSentinel
+    action: flag ExecutiveOrchestrator and attach intent summary.
+  - trigger: escalation_received
+    owner: ExecutiveOrchestrator
+    action: re-prioritize agent queues and assign response owner.
+  - trigger: response_drafted
+    owner: EmailSentinel
+    action: send draft to ComplianceAuditor.
+  - trigger: compliance_clear
+    owner: ExecutiveOrchestrator
+    action: approve outbound response.
